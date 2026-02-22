@@ -1,0 +1,76 @@
+<div class="page-bg">
+  <app-quick-links></app-quick-links>
+
+  <div class="detail-wrapper">
+
+    <!-- Loading State -->
+    <mat-card class="detail-card" *ngIf="loading">
+      <mat-card-content class="loading-state">
+        <span class="loading-icon">⏳</span>
+        <p>Loading reinsurer details...</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Detail View -->
+    <div *ngIf="!loading && reinsurer" class="detail-content">
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-avatar">🏢</div>
+        <div class="profile-info">
+          <h1>{{ reinsurer.name }}</h1>
+          <span class="id-badge">{{ reinsurer.reinsurerId }}</span>
+        </div>
+      </div>
+
+      <!-- Detail Card -->
+      <mat-card class="detail-card">
+        <mat-card-content>
+          <div class="info-grid">
+            <div class="info-tile">
+              <span class="info-icon">🆔</span>
+              <div class="info-body">
+                <span class="info-label">Reinsurer ID</span>
+                <span class="info-value">{{ reinsurer.reinsurerId }}</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon">🏷️</span>
+              <div class="info-body">
+                <span class="info-label">Name</span>
+                <span class="info-value">{{ reinsurer.name }}</span>
+              </div>
+            </div>
+            <div class="info-tile full-width">
+              <span class="info-icon">📧</span>
+              <div class="info-body">
+                <span class="info-label">Contact Information</span>
+                <span class="info-value">{{ reinsurer.contactInfo }}</span>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Actions -->
+      <div class="actions-row">
+        <a mat-raised-button color="primary" class="back-btn" routerLink="/reinsurers">
+          ← Back to List
+        </a>
+      </div>
+    </div>
+
+    <!-- Not Found -->
+    <mat-card class="detail-card" *ngIf="!loading && !reinsurer">
+      <mat-card-content class="not-found-state">
+        <span class="not-found-icon">🔍</span>
+        <h2>Reinsurer Not Found</h2>
+        <p>The requested reinsurer could not be found.</p>
+        <a mat-raised-button color="primary" class="back-btn" routerLink="/reinsurers">
+          ← Back to List
+        </a>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</div>

@@ -1,0 +1,80 @@
+<div class="page-bg">
+  <app-finance-dashboard></app-finance-dashboard>
+
+  <!-- Loading state -->
+  <mat-card class="detail-card" *ngIf="loading">
+    <mat-card-content class="loading-state">
+      <mat-icon class="spin-icon">autorenew</mat-icon>
+      <p>Loading recovery details…</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Detail card -->
+  <mat-card class="detail-card" *ngIf="!loading && recovery">
+    <mat-card-title>
+      <mat-icon class="title-icon">receipt_long</mat-icon>
+      Recovery Details
+    </mat-card-title>
+
+    <mat-card-content>
+      <!-- Info Grid -->
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Recovery ID</span>
+          <span class="info-value id-value">{{ recovery.recoveryId }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Claim ID</span>
+          <span class="info-value">{{ recovery.claimId }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Treaty ID</span>
+          <span class="info-value">{{ recovery.treatyId }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Recovery Amount</span>
+          <span class="info-value amount-value">{{ recovery.recoveryAmount | currency }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Recovery Date</span>
+          <span class="info-value">{{ recovery.recoveryDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Status</span>
+          <span class="info-value">
+            <app-status-badge [status]="recovery.status"></app-status-badge>
+          </span>
+        </div>
+      </div>
+
+      <!-- Settlement Timeline -->
+      <app-settlement-timeline [timeline]="[
+        { date: recovery.recoveryDate, label: 'Recovery Initiated', status: recovery.status }
+      ]"></app-settlement-timeline>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button [routerLink]="['/recoveries', recovery.recoveryId, 'edit']">
+        <mat-icon>edit</mat-icon>
+        Edit
+      </button>
+      <button mat-raised-button [routerLink]="['/recoveries']">
+        <mat-icon>arrow_back</mat-icon>
+        Back to List
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Not found state -->
+  <mat-card class="detail-card" *ngIf="!loading && !recovery">
+    <mat-card-content class="empty-state">
+      <mat-icon class="empty-icon">search_off</mat-icon>
+      <h3>Recovery Not Found</h3>
+      <p>The requested recovery could not be located.</p>
+      <button mat-raised-button [routerLink]="['/recoveries']">
+        <mat-icon>arrow_back</mat-icon>
+        Back to List
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>

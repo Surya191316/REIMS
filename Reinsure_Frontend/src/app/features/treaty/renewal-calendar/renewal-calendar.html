@@ -1,0 +1,110 @@
+<app-quick-links></app-quick-links>
+<div class="page-bg">
+
+  <mat-card>
+    <mat-card-title>📅 Renewal Calendar</mat-card-title>
+    <mat-card-content>
+
+      <!-- Enhanced Filters Section -->
+      <div class="filters">
+        <label class="filter-label">
+          <span class="label-text">Days Ahead:</span>
+          <input type="number" [(ngModel)]="days" min="1" max="365" class="days-input" />
+        </label>
+        
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="includeActive" />
+          <span>Active</span>
+        </label>
+
+        <button mat-raised-button color="primary" (click)="load()" class="apply-btn">
+          � Clear Filter
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading renewals...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="!loading && error" class="error-state">
+        <div class="error-icon">⚠️</div>
+        <p>{{ error }}</p>
+        <button mat-raised-button color="warn" (click)="load()">Retry</button>
+      </div>
+
+      <!-- Enhanced Table -->
+      <table mat-table [dataSource]="upcomingRenewals" class="mat-elevation-z2 enhanced-table"
+        *ngIf="!loading && !error && upcomingRenewals.length > 0">
+        
+        <ng-container matColumnDef="treatyId">
+          <th mat-header-cell *matHeaderCellDef>Treaty ID</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="treaty-id-badge">{{ row.treatyId }}</span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="reinsurerName">
+          <th mat-header-cell *matHeaderCellDef>Reinsurer</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="reinsurer-cell">
+              <span class="reinsurer-name">{{ row.reinsurerName }}</span>
+              <span class="treaty-type" *ngIf="row.treatyType">{{ row.treatyType }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="endDate">
+          <th mat-header-cell *matHeaderCellDef>Renewal Date</th>
+          <td mat-cell *matCellDef="let row">
+            <div class="date-cell">
+              <span class="date-value">{{ (row.renewalDate || row.endDate) | date:'MMM dd, yyyy' }}</span>
+              <span class="days-left" [class.urgent]="getDaysRemaining(row) <= 30" 
+                    [class.warning]="getDaysRemaining(row) > 30 && getDaysRemaining(row) <= 60">
+                {{ getDaysRemaining(row) }} days left
+              </span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let row">
+            <span class="status-badge" [ngClass]="{
+              'status-active': row.status === 'ACTIVE',
+              'status-expired': row.status === 'EXPIRED',
+              'status-archived': row.status === 'ARCHIVED'
+            }">
+              {{ row.status }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let row">
+            <a mat-raised-button color="primary" [routerLink]="['/treaties', row.treatyId]" class="view-btn">
+              👁️ View
+            </a>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['treatyId','reinsurerName','endDate','status','actions']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['treatyId','reinsurerName','endDate','status','actions'];" 
+            class="table-row"></tr>
+      </table>
+
+      <!-- Empty State -->
+      <div *ngIf="!loading && !error && upcomingRenewals.length === 0" class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h3>No Upcoming Renewals</h3>
+        <p>No treaties require renewal within the next {{ days }} days.</p>
+        <button mat-raised-button color="primary" (click)="days = 180; load()">
+          Try 180 Days
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

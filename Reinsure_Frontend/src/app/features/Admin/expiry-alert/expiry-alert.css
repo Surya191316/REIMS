@@ -1,0 +1,353 @@
+/* New Expiry Alert Card Styles */
+.expiry-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.expiry-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Loading State */
+.expiry-card.loading {
+  padding: 30px;
+}
+
+.skeleton-header {
+  height: 40px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.skeleton-row {
+  height: 80px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Empty State */
+.expiry-card.empty {
+  padding: 60px 30px;
+}
+
+.empty-content {
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.empty-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #10b981;
+  margin: 0 0 10px 0;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin: 0 0 30px 0;
+}
+
+.empty-btn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.empty-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Card Header */
+.card-header {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  padding: 20px 30px;
+  border-bottom: 3px solid #b91c1c;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-icon {
+  font-size: 1.8rem;
+}
+
+.count-badge {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 1rem;
+  margin-left: auto;
+  backdrop-filter: blur(10px);
+}
+
+/* Card Body */
+.card-body {
+  padding: 20px;
+}
+
+.treaty-row {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-left: 5px solid #d1d5db;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.treaty-row:last-child {
+  margin-bottom: 0;
+}
+
+.treaty-row:hover {
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateX(5px);
+}
+
+/* Urgency Classes */
+.treaty-row.critical {
+  border-left-color: #ef4444;
+  background: #fef2f2;
+}
+
+.treaty-row.critical:hover {
+  background: #fee2e2;
+}
+
+.treaty-row.warning {
+  border-left-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.treaty-row.warning:hover {
+  background: #fef3c7;
+}
+
+.treaty-row.recent {
+  border-left-color: #6b7280;
+  background: #f9fafb;
+}
+
+.treaty-row.recent:hover {
+  background: #f3f4f6;
+}
+
+/* Treaty Main Section */
+.treaty-main {
+  flex: 1;
+}
+
+.treaty-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 15px;
+}
+
+.treaty-name-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.treaty-id {
+  font-size: 0.85rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.treaty-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.urgency-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.urgency-pill.critical {
+  background: #ef4444;
+  color: white;
+}
+
+.urgency-pill.warning {
+  background: #f59e0b;
+  color: white;
+}
+
+.urgency-pill.recent {
+  background: #6b7280;
+  color: white;
+}
+
+/* Treaty Info Row */
+.treaty-info-row {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.info-icon {
+  font-size: 1.2rem;
+}
+
+.info-label {
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.info-value {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* Treaty Actions */
+.treaty-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+.renew-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.renew-btn:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.view-btn {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+
+.view-btn:hover {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .expiry-container {
+    padding: 0 10px;
+  }
+
+  .card-header {
+    padding: 15px 20px;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+  }
+
+  .treaty-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .treaty-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .treaty-actions {
+    width: 100%;
+  }
+
+  .action-btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .treaty-info-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-btn {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}

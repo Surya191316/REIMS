@@ -1,0 +1,52 @@
+/* ========== HOST ========== */
+:host {
+  display: block;
+}
+
+/* ========== NAVBAR (admin blueprint) ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #0d47a1, #1565c0);
+  padding: 0 28px;
+  height: 60px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.sidebar-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.brand-icon    { font-size: 1.5rem; }
+.sidebar-brand .brand-link { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -0.3px; }
+.brand-accent  { color: #90caf9; font-weight: 600; }
+.sidebar-brand .brand-link:hover { opacity: 0.9; }
+
+.navbar-links { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; align-items: center; }
+.navbar-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 500; font-size: 0.88rem; padding: 8px 14px; border-radius: 8px; transition: all 0.2s ease; white-space: nowrap; }
+.navbar-links a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.navbar-links a.active { background: rgba(255,255,255,0.2); color: #fff; font-weight: 600; }
+
+.navbar-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+
+.user-info { display: flex; align-items: center; gap: 10px; }
+.user-avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #fff; }
+.user-details { display: flex; flex-direction: column; line-height: 1.2; }
+.user-name { font-size: 0.82rem; font-weight: 600; color: #fff; }
+.user-role  { font-size: 0.7rem; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.logout-btn { background: rgba(239,68,68,0.85); color: #fff; border: none; padding: 7px 18px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.logout-btn:hover { background: #dc2626; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(220,38,38,0.4); }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1100px) {
+  .navbar { padding: 0 16px; gap: 8px; }
+  .navbar-links a { font-size: 0.82rem; padding: 6px 10px; }
+  .user-details { display: none; }
+}
+@media (max-width: 768px) {
+  .navbar { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 10px; }
+  .navbar-links { order: 3; width: 100%; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .navbar-links a { font-size: 0.78rem; padding: 6px 10px; }
+}

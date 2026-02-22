@@ -1,0 +1,38 @@
+<mat-card>
+  <mat-card-title>📊 Dashboard Overview</mat-card-title>
+  <mat-card-content>
+    <!-- 2. Enhanced Dashboard Cards -->
+    <div class="summary-grid" *ngIf="!loading && summary">
+      <mat-card class="metric active-card" [routerLink]="['/treaties']">
+        <div class="metric-icon">📊</div>
+        <div class="metric-content">
+          <div class="value">{{ summary.activeTreaties }}</div>
+          <div class="label">Active Treaties</div>
+          <div class="trend positive">
+            <span class="trend-icon">↑</span>
+            <span class="trend-value">+12%</span>
+            <span class="trend-label">vs last month</span>
+          </div>
+        </div>
+        <div class="card-badge active">Active</div>
+      </mat-card>
+      
+      <mat-card class="metric pending-card" [routerLink]="['/recoveries']">
+        <div class="metric-icon">⏳</div>
+        <div class="metric-content">
+          <div class="value">{{ summary.pendingRecoveries }}</div>
+          <div class="label">Pending Recoveries</div>
+          <div class="trend neutral">
+            <span class="trend-icon">→</span>
+            <span class="trend-value">0%</span>
+            <span class="trend-label">no change</span>
+          </div>
+        </div>
+        <div class="card-badge pending">Pending</div>
+      </mat-card>
+    </div>
+
+    <div class="loading" *ngIf="loading">Loading…</div>
+    <p *ngIf="!loading && !summary" class="empty">No summary available.</p>
+  </mat-card-content>
+</mat-card>

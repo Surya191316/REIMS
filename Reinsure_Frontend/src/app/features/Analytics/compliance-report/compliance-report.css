@@ -1,0 +1,346 @@
+/* ========================================
+   Compliance Report — Premium Dark Theme
+   (matches recoveries / cessions styling)
+   ======================================== */
+
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(37, 99, 235, 0.12) 20%,
+    rgba(13, 19, 42, 0.85) 60%,
+    #0b1020 100%
+  );
+}
+
+/* ── Main Card ── */
+mat-card {
+  margin: 20px auto;
+  max-width: 1100px;
+  border-radius: 14px;
+  background: #1565c0;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(100, 160, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1.5rem;
+}
+
+mat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Title & subtitle ── */
+mat-card-title {
+  padding-top: 10px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e2eaff;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.subtitle-with-chips {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #8aa4d0;
+  margin-bottom: 20px;
+}
+
+/* ── Severity Chips ── */
+mat-chip-set {
+  display: flex;
+  gap: 0.5rem;
+}
+
+mat-chip {
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+mat-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.chip-low {
+  background: rgba(76, 175, 80, 0.18) !important;
+  color: #a5d6a7 !important;
+  border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.chip-med {
+  background: rgba(255, 152, 0, 0.18) !important;
+  color: #ffcc80 !important;
+  border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.chip-high {
+  background: rgba(244, 67, 54, 0.18) !important;
+  color: #ef9a9a !important;
+  border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.chip-total {
+  background: transparent !important;
+  color: #81b4ff !important;
+  border: 1px dashed rgba(100, 160, 255, 0.4) !important;
+}
+
+/* ── Severity Chart ── */
+.chart-row {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.chart-box {
+  flex: 0 1 520px;
+  background: rgba(10, 30, 72, 0.55);
+  border: 1px solid rgba(100, 160, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s ease;
+}
+
+.chart-box:hover {
+  border-color: rgba(100, 160, 255, 0.28);
+}
+
+.chart-h3 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #4fc3f7;
+  letter-spacing: 0.3px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 240px;
+  max-height: 240px;
+}
+
+/* ── Date Filters ── */
+.filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+/* Dark form-field overrides */
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__notch,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(100, 160, 255, 0.25) !important;
+}
+
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined:hover .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined:hover .mdc-notched-outline__notch,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined:hover .mdc-notched-outline__trailing {
+  border-color: rgba(100, 160, 255, 0.45) !important;
+}
+
+::ng-deep .mat-mdc-form-field .mat-mdc-floating-label {
+  color: #8aa4d0 !important;
+}
+
+::ng-deep .mat-mdc-form-field input.mat-mdc-input-element {
+  color: #e2eaff !important;
+}
+
+::ng-deep .mat-datepicker-toggle button {
+  color: #8aa4d0 !important;
+}
+
+/* ── Action Buttons ── */
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.actions button {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 10px;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+::ng-deep .actions button[mat-stroked-button] {
+  color: #81b4ff !important;
+  border-color: rgba(100, 160, 255, 0.3) !important;
+  background: transparent !important;
+}
+
+::ng-deep .actions button[mat-stroked-button]:hover {
+  background: rgba(100, 160, 255, 0.1) !important;
+  border-color: rgba(100, 160, 255, 0.5) !important;
+  transform: translateY(-2px);
+}
+
+::ng-deep .actions button[mat-raised-button] {
+  background: linear-gradient(135deg, #0d47a1, #1565c0) !important;
+  color: #fff !important;
+}
+
+::ng-deep .actions button[mat-raised-button]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(13, 71, 161, 0.45);
+}
+
+::ng-deep .actions .mat-icon {
+  color: inherit !important;
+}
+
+/* ── Loading Spinner ── */
+.row {
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+::ng-deep .mat-mdc-progress-spinner circle {
+  stroke: #4fc3f7 !important;
+}
+
+/* ── Error card ── */
+.error-card {
+  background: rgba(198, 40, 40, 0.15) !important;
+  border-left: 4px solid #ef5350 !important;
+  border: 1px solid rgba(239, 83, 80, 0.3) !important;
+  margin-bottom: 1rem;
+}
+
+.error-card mat-card-content {
+  color: #ef9a9a;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ── Table ── */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+::ng-deep table.mat-elevation-z1 {
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Header row — match navbar gradient */
+::ng-deep .mat-mdc-header-row {
+  background: linear-gradient(135deg, #0a3270, #0d47a1) !important;
+}
+
+th.mat-header-cell,
+::ng-deep .mat-mdc-header-cell {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 14px 16px !important;
+  text-align: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Data rows */
+::ng-deep .mat-mdc-row {
+  background: rgba(10, 30, 72, 0.55) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: background 0.2s;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background: rgba(13, 50, 112, 0.7) !important;
+  cursor: pointer;
+}
+
+::ng-deep .mat-mdc-row:nth-child(even) {
+  background: rgba(13, 40, 95, 0.6) !important;
+}
+
+td.mat-cell,
+::ng-deep .mat-mdc-cell {
+  color: #c8d5f0 !important;
+  padding: 13px 16px !important;
+  font-size: 0.88rem;
+  vertical-align: middle;
+  text-align: center !important;
+  border-bottom: none !important;
+}
+
+/* Severity chips in table */
+::ng-deep .mat-mdc-cell mat-chip {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  min-height: 28px;
+}
+::ng-deep .mat-mdc-cell mat-chip.sev-high {
+  color: #ef5350 !important;
+  background: rgba(239, 83, 80, 0.15) !important;
+}
+::ng-deep .mat-mdc-cell mat-chip.sev-med {
+  color: #ffb74d !important;
+  background: rgba(255, 183, 77, 0.15) !important;
+}
+::ng-deep .mat-mdc-cell mat-chip.sev-low {
+  color: #66bb6a !important;
+  background: rgba(102, 187, 106, 0.15) !important;
+}
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  font-style: italic;
+  color: #6b89bf;
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  mat-card {
+    margin: 16px 12px;
+    padding: 1rem;
+  }
+  mat-card-title {
+    font-size: 1.3rem;
+  }
+  .chart-row {
+    flex-direction: column;
+  }
+  .filters {
+    flex-direction: column;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  .subtitle-with-chips {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

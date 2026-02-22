@@ -1,0 +1,81 @@
+<div class="bt-container">
+
+  <!-- Header -->
+  <div class="bt-header">
+    <div class="bt-header-left">
+      <span class="bt-icon">📋</span>
+      <div>
+        <h3 class="bt-title">Balance Table</h3>
+        <p class="bt-subtitle">Grouped by Reinsurer</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="bt-body" *ngIf="rows$ | async as rowData; else loadingState">
+
+    <div class="bt-table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>
+              <span class="th-content">Reinsurer&nbsp;ID</span>
+            </th>
+            <th>
+              <span class="th-content">Ceded&nbsp;Premiums</span>
+            </th>
+            <th>
+              <span class="th-content">Recoveries</span>
+            </th>
+            <th>
+              <span class="th-content">Outstanding</span>
+            </th>
+            <th>
+              <span class="th-content">Connected&nbsp;Treaties</span>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let row of rowData; let i = index" class="bt-row" [style.animation-delay]="(i * 0.08) + 's'">
+            <td class="bt-cell-id">
+              <span class="reinsurer-badge">{{ row.label }}</span>
+            </td>
+            <td class="bt-cell-money bt-premiums">
+              {{ row.cededPremiums | number:'1.2-2' }}
+            </td>
+            <td class="bt-cell-money bt-recoveries">
+              {{ row.recoveries | number:'1.2-2' }}
+            </td>
+            <td class="bt-cell-money" [ngClass]="row.outstandingBalance > 0 ? 'bt-outstanding-positive' : 'bt-outstanding-zero'">
+              {{ row.outstandingBalance | number:'1.2-2' }}
+            </td>
+            <td class="bt-cell-treaties">
+              <ng-container *ngIf="row.treaties && row.treaties.length; else noTreaties">
+                <span class="treaty-chip" *ngFor="let t of row.treaties">{{ t }}</span>
+              </ng-container>
+              <ng-template #noTreaties>
+                <span class="no-treaty">None</span>
+              </ng-template>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="rowData.length === 0" class="bt-empty">
+      <span class="bt-empty-icon">📭</span>
+      <p>No reinsurer data found</p>
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+  <ng-template #loadingState>
+    <div class="bt-loading">
+      <div class="bt-spinner"></div>
+      <p>Loading reinsurer data…</p>
+    </div>
+  </ng-template>
+
+</div>

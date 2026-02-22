@@ -1,0 +1,276 @@
+/* ── Page Background ── */
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(180deg,
+      rgba(37, 99, 235, 0.22) 0%,
+      rgba(37, 99, 235, 0.12) 20%,
+      rgba(13, 19, 42, 0.85) 60%,
+      #0b1020 100%);
+  padding: 0 0 2rem;
+}
+
+.form-wrapper {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Card ── */
+.cession-card {
+  margin: 20px auto;
+  padding: 2rem 2.5rem 2.5rem;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 10;
+  animation: cardSlideIn 0.45s ease-out;
+}
+
+.cession-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+}
+
+/* ── Title ── */
+mat-card-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+  color: #1565c0;
+  text-align: center;
+  letter-spacing: 0.3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-icon {
+  font-size: 28px;
+}
+
+/* ── Form Sections ── */
+.form-section {
+  margin-bottom: 1.75rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border-left: 4px solid #1976d2;
+  animation: sectionFadeIn 0.5s ease-out both;
+}
+
+.form-section:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #37474f;
+  margin-bottom: 1.25rem;
+}
+
+.section-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1976d2;
+  flex-shrink: 0;
+}
+
+/* ── Form Grid ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field {
+  width: 100%;
+}
+
+.field ::ng-deep .mat-mdc-text-field-wrapper {
+  background: #fff;
+  border-radius: 8px;
+}
+
+mat-label {
+  font-weight: 600;
+  color: #444;
+}
+
+.input-suffix {
+  font-weight: 600;
+  color: #1976d2;
+  padding-right: 4px;
+  font-size: 14px;
+}
+
+/* ── Allocate Button ── */
+.action-row {
+  text-align: center;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.allocate-btn {
+  min-width: 200px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 24px;
+  letter-spacing: 0.4px;
+  box-shadow: 0 4px 14px rgba(25, 118, 210, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.allocate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(25, 118, 210, 0.45);
+}
+
+.allocate-btn:disabled {
+  box-shadow: none;
+}
+
+/* ── Result Card ── */
+.result-card {
+  margin-top: 2rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #43a047;
+  animation: resultPop 0.4s ease-out;
+  box-shadow: 0 4px 16px rgba(67, 160, 71, 0.18);
+}
+
+.result-banner {
+  background: linear-gradient(135deg, #43a047, #2e7d32);
+  color: #fff;
+  text-align: center;
+  padding: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  background: #f1f8e9;
+}
+
+.result-tile {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  border-right: 1px solid #c8e6c9;
+  transition: background 0.2s ease;
+}
+
+.result-tile:last-child {
+  border-right: none;
+}
+
+.result-tile:hover {
+  background: #e8f5e9;
+}
+
+.result-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 6px;
+}
+
+.result-value {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2e7d32;
+}
+
+.result-value.id-value {
+  font-size: 16px;
+  color: #1b5e20;
+  word-break: break-all;
+}
+
+/* ── Animations ── */
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes resultPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .form-wrapper {
+    padding: 0 0.75rem;
+  }
+
+  .cession-card {
+    margin: 10px auto;
+    padding: 1.25rem;
+  }
+
+  mat-card-title {
+    font-size: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-tile {
+    border-right: none;
+    border-bottom: 1px solid #c8e6c9;
+  }
+
+  .result-tile:last-child {
+    border-bottom: none;
+  }
+
+  .allocate-btn {
+    width: 100%;
+    min-width: unset;
+  }
+}

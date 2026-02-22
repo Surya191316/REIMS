@@ -1,0 +1,238 @@
+/* ========== 2. ENHANCED DASHBOARD CARDS ========== */
+mat-card {
+  margin: 20px auto;
+  max-width: 900px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+}
+
+mat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+mat-card-title {
+  padding-top: 13px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1976d2;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.metric {
+  position: relative;
+  text-align: center;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.metric::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.metric.active-card {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-left: 5px solid #4caf50;
+}
+
+.metric.active-card::before {
+  color: #4caf50;
+}
+
+.metric.pending-card {
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  border-left: 5px solid #ff9800;
+}
+
+.metric.pending-card::before {
+  color: #ff9800;
+}
+
+.metric:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.metric-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric .label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #424242;
+  margin-bottom: 8px;
+}
+
+.metric .value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1976d2;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.metric.active-card .value {
+  color: #2e7d32;
+}
+
+.metric.pending-card .value {
+  color: #e65100;
+}
+
+.metric:hover .value {
+  transform: scale(1.1);
+}
+
+/* Trend Indicators */
+.trend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.trend-icon {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.trend.positive {
+  color: #2e7d32;
+}
+
+.trend.positive .trend-icon {
+  color: #4caf50;
+}
+
+.trend.neutral {
+  color: #757575;
+}
+
+.trend.negative {
+  color: #c62828;
+}
+
+.trend.negative .trend-icon {
+  color: #f44336;
+}
+
+.trend-value {
+  font-weight: 700;
+}
+
+.trend-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+/* Card Badges */
+.card-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.card-badge.active {
+  background: #4caf50;
+  color: white;
+}
+
+.card-badge.pending {
+  background: #ff9800;
+  color: white;
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #1976d2;
+  margin-top: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.4;
+  }
+}
+
+.empty {
+  text-align: center;
+  font-style: italic;
+  color: #757575;
+  margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  mat-card {
+    margin: 10px;
+    padding: 15px;
+    max-width: 100%;
+  }
+
+  /* Grid already uses auto-fit, but we can ensure single column if needed */
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}

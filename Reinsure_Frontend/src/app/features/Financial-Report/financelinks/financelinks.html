@@ -1,0 +1,177 @@
+<app-finance-dashboard></app-finance-dashboard>
+
+<!-- ========== DASHBOARD BODY ========== -->
+<div class="dashboard-wrapper">
+
+  <!-- Hero Welcome Banner -->
+  <div class="welcome-banner">
+    <div class="banner-bg-pattern"></div>
+    <div class="banner-content">
+      <div class="greeting">
+        <p class="welcome-label">Welcome back</p>
+        <h1>Finance Dashboard</h1>
+        <p class="date-time">{{ currentDate | date:'EEEE, MMMM d, yyyy' }} &bull; {{ currentTime }}</p>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-icon premiums"><span>💰</span></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ cededPremiums | number:'1.0-0' }}</div>
+          <div class="stat-label">Ceded Premiums</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-icon recoveries"><span>💵</span></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ totalRecoveries | number:'1.0-0' }}</div>
+          <div class="stat-label">Total Recoveries</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-icon outstanding"><span>⚠️</span></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ outstandingBalance | number:'1.0-0' }}</div>
+          <div class="stat-label">Outstanding Balance</div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-icon pending"><span>⏳</span></div>
+        <div class="stat-info">
+          <div class="stat-value">{{ pendingRecoveries }}</div>
+          <div class="stat-label">Pending Recoveries</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Financial Overview Charts -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <h2>Financial Overview</h2>
+  </div>
+
+  <div class="charts-section">
+    <!-- Pie Chart: Recovery Status -->
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3 class="chart-title">Recovery Status Breakdown</h3>
+      </div>
+      <div class="pie-chart-wrapper">
+        <div class="pie-chart"
+             [style.--completed-pct]="getRecoveryPct('completed') + '%'"
+             [style.--pending-pct]="getRecoveryPct('pending') + '%'">
+          <div class="pie-center">
+            <span class="pie-total">{{ completedRecoveries + pendingRecoveries + disputedRecoveries }}</span>
+            <span class="pie-total-label">Total</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item">
+          <span class="legend-color completed"></span>
+          <span class="legend-text">Completed</span>
+          <span class="legend-count">{{ completedRecoveries }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color pending"></span>
+          <span class="legend-text">Pending</span>
+          <span class="legend-count">{{ pendingRecoveries }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color disputed"></span>
+          <span class="legend-text">Disputed</span>
+          <span class="legend-count">{{ disputedRecoveries }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Bar Chart: Financial Metrics -->
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3 class="chart-title">Financial Metrics</h3>
+        <span class="chart-badge">Summary</span>
+      </div>
+      <p class="chart-subtitle">Premiums · Recoveries · Outstanding</p>
+      <div class="metrics-bars">
+        <div class="bar-row">
+          <span class="bar-label">Ceded Premiums</span>
+          <div class="bar-track">
+            <div class="bar-fill premiums" [style.width]="getBarWidth('premiums') + '%'">
+              <span class="bar-val">{{ cededPremiums | number:'1.0-0' }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Recoveries</span>
+          <div class="bar-track">
+            <div class="bar-fill recoveries" [style.width]="getBarWidth('recoveries') + '%'">
+              <span class="bar-val">{{ totalRecoveries | number:'1.0-0' }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Outstanding</span>
+          <div class="bar-track">
+            <div class="bar-fill outstanding" [style.width]="getBarWidth('outstanding') + '%'">
+              <span class="bar-val">{{ outstandingBalance | number:'1.0-0' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Quick Actions -->
+  <div class="section-header">
+    <div class="section-dot green"></div>
+    <h2>Quick Actions</h2>
+  </div>
+
+  <div class="quick-actions">
+    <a class="action-card" routerLink="/report">
+      <div class="action-icon">📊</div>
+      <div class="action-text">
+        <div class="action-title">Generate Report</div>
+        <div class="action-desc">View &amp; export financial reports</div>
+      </div>
+      <div class="action-arrow">→</div>
+    </a>
+    <a class="action-card" routerLink="/recoveries">
+      <div class="action-icon">💵</div>
+      <div class="action-text">
+        <div class="action-title">Manage Recoveries</div>
+        <div class="action-desc">Track and update recovery claims</div>
+      </div>
+      <div class="action-arrow">→</div>
+    </a>
+    <a class="action-card" routerLink="/cessions">
+      <div class="action-icon">⚖️</div>
+      <div class="action-text">
+        <div class="action-title">Risk Cessions</div>
+        <div class="action-desc">View risk cession allocations</div>
+      </div>
+      <div class="action-arrow">→</div>
+    </a>
+    <a class="action-card" routerLink="/compliance-report">
+      <div class="action-icon">📋</div>
+      <div class="action-text">
+        <div class="action-title">Compliance Report</div>
+        <div class="action-desc">Review regulatory compliance</div>
+      </div>
+      <div class="action-arrow">→</div>
+    </a>
+  </div>
+
+  <!-- Section: Balance Table -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <h2>Financial Data</h2>
+  </div>
+
+  <div class="balance-table-wrapper">
+    <app-balance-table></app-balance-table>
+  </div>
+
+</div>

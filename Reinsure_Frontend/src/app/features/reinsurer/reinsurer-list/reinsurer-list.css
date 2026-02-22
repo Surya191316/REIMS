@@ -1,0 +1,244 @@
+/* ── Page Background ── */
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(180deg,
+      rgba(37, 99, 235, 0.22) 0%,
+      rgba(37, 99, 235, 0.12) 20%,
+      rgba(13, 19, 42, 0.85) 60%,
+      #0b1020 100%);
+  padding: 0 0 2rem;
+}
+
+.list-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 0;
+}
+
+/* ── Page Header ── */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  border-radius: 16px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 20px rgba(13, 71, 161, 0.4);
+  animation: fadeInDown 0.4s ease-out;
+}
+
+.header-text h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.header-text p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+.header-stats {
+  display: flex;
+  gap: 12px;
+}
+
+.stat-chip {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px 20px;
+  text-align: center;
+  min-width: 100px;
+}
+
+.stat-number {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* ── Search Bar ── */
+.search-bar {
+  margin-bottom: 1rem;
+  animation: fadeInDown 0.5s ease-out;
+}
+
+.search-field {
+  width: 100%;
+}
+
+.search-field ::ng-deep .mat-mdc-text-field-wrapper {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+}
+
+.search-field ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+/* ── Table Card ── */
+.table-card {
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  animation: cardSlideIn 0.5s ease-out;
+  padding: 0;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+/* ── Table ── */
+table {
+  width: 100%;
+}
+
+th {
+  font-weight: 600;
+  font-size: 13px;
+  color: #546e7a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: #f5f7fa;
+  padding: 14px 16px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+td {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: #37474f;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.data-row {
+  transition: background-color 0.2s ease;
+}
+
+.data-row:hover {
+  background-color: #f0f7ff;
+}
+
+/* ── Cell Styles ── */
+.id-badge {
+  display: inline-block;
+  background: #e3f2fd;
+  color: #1565c0;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+
+.name-text {
+  font-weight: 600;
+  color: #263238;
+}
+
+.contact-text {
+  color: #546e7a;
+}
+
+/* ── View Button ── */
+.view-btn {
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 2px 16px;
+  min-width: unset;
+  height: 34px;
+  box-shadow: 0 2px 8px rgba(25, 118, 210, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.view-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(25, 118, 210, 0.35);
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #90a4ae;
+}
+
+.empty-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.empty-state p {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ── Animations ── */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .list-wrapper {
+    padding: 0 0.75rem;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-text h1 {
+    font-size: 22px;
+  }
+
+  table {
+    min-width: 600px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    display: block;
+  }
+}

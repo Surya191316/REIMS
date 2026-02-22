@@ -1,0 +1,227 @@
+<div class="page-bg">
+  <app-quick-links></app-quick-links>
+  
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <div class="header-content">
+        <h1 class="page-title">
+          <span class="title-icon">📋</span>
+          Treaty Management
+        </h1>
+        <p class="page-subtitle">Manage and monitor all reinsurance treaties</p>
+      </div>
+      <button class="new-treaty-btn" routerLink="/treaties/new">
+        <span class="btn-icon">➕</span>
+        New Treaty
+      </button>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="stats-grid">
+      <div class="stat-card stat-active">
+        <div class="stat-icon">✅</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ stats.active }}</div>
+          <div class="stat-label">Active Treaties</div>
+        </div>
+      </div>
+      <div class="stat-card stat-expired">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ stats.expired }}</div>
+          <div class="stat-label">Expired Treaties</div>
+        </div>
+      </div>
+      <div class="stat-card stat-archived">
+        <div class="stat-icon">📦</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ stats.archived }}</div>
+          <div class="stat-label">Archived Treaties</div>
+        </div>
+      </div>
+      <div class="stat-card stat-total">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <div class="stat-value">{{ stats.total }}</div>
+          <div class="stat-label">Total Coverage</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Card -->
+    <div class="content-card">
+      <!-- Filter Section -->
+      <div class="filter-section">
+        <div class="filter-header">
+          <h2 class="filter-title">🔍 Filters</h2>
+          <button class="clear-btn" (click)="clearFilters()" *ngIf="hasActiveFilters()">
+            Clear All
+          </button>
+        </div>
+        
+        <div class="filters">
+          <div class="filter-group">
+            <label class="filter-label">Status</label>
+            <mat-form-field appearance="outline">
+              <mat-select [(ngModel)]="status" (selectionChange)="fetch()">
+                <mat-option value="">All Status</mat-option>
+                <mat-option value="ACTIVE">
+                  <span class="option-status active">● Active</span>
+                </mat-option>
+                <mat-option value="EXPIRED">
+                  <span class="option-status expired">● Expired</span>
+                </mat-option>
+                <mat-option value="ARCHIVED">
+                  <span class="option-status archived">● Archived</span>
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Treaty Type</label>
+            <mat-form-field appearance="outline">
+              <mat-select [(ngModel)]="type" (selectionChange)="fetch()">
+                <mat-option value="">All Types</mat-option>
+                <mat-option value="PROPORTIONAL">Proportional</mat-option>
+                <mat-option value="NON-PROPORTIONAL">Non-Proportional</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">Reinsurer Name</label>
+            <mat-form-field appearance="outline">
+              <input matInput [(ngModel)]="reinsurer" placeholder="Enter name..." (keyup.enter)="fetch()" />
+            </mat-form-field>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">&nbsp;</label>
+            <button class="apply-btn" (click)="fetch()">
+              Apply Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-section">
+        <mat-form-field class="search-field" appearance="outline">
+          <mat-label>Quick Search</mat-label>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Search by ID, reinsurer, type..." />
+          <span matPrefix class="search-icon">🔎</span>
+        </mat-form-field>
+      </div>
+
+      <!-- Table Section -->
+      <div class="table-section">
+        <div class="table-wrapper">
+          <table mat-table [dataSource]="dataSource" matSort class="modern-table">
+            <!-- Treaty ID -->
+            <ng-container matColumnDef="treatyId">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Treaty ID</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="treaty-id">{{ row.treatyId }}</span>
+              </td>
+            </ng-container>
+
+            <!-- Reinsurer -->
+            <ng-container matColumnDef="reinsurerName">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Reinsurer</th>
+              <td mat-cell *matCellDef="let row">
+                <div class="reinsurer-info">
+                  <span class="reinsurer-name">{{ row.reinsurerName }}</span>
+                  <span class="reinsurer-id">ID: {{ row.reinsurerId }}</span>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Treaty Type -->
+            <ng-container matColumnDef="treatyType">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="treaty-type" [class.proportional]="row.treatyType === 'PROPORTIONAL'" 
+                      [class.non-proportional]="row.treatyType === 'NON-PROPORTIONAL'">
+                  {{ row.treatyType === 'PROPORTIONAL' ? 'Proportional' : 'Non-Proportional' }}
+                </span>
+              </td>
+            </ng-container>
+
+            <!-- Coverage -->
+            <ng-container matColumnDef="coverageLimit">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Coverage Limit</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="coverage-amount">{{ row.coverageLimit | number:'1.0-0' }}</span>
+              </td>
+            </ng-container>
+
+            <!-- Period -->
+            <ng-container matColumnDef="period">
+              <th mat-header-cell *matHeaderCellDef>Coverage Period</th>
+              <td mat-cell *matCellDef="let row">
+                <div class="period-info">
+                  <span class="date-range">
+                    {{ row.startDate | date:'MMM d, y' }} → {{ row.endDate | date:'MMM d, y' }}
+                  </span>
+                  <span class="duration-badge">{{ getDuration(row.startDate, row.endDate) }}</span>
+                </div>
+              </td>
+            </ng-container>
+
+            <!-- Status -->
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="status-badge" [ngClass]="{
+                  'status-active': row.status === 'ACTIVE',
+                  'status-expired': row.status === 'EXPIRED',
+                  'status-archived': row.status === 'ARCHIVED'
+                }">
+                  <span class="status-dot"></span>
+                  {{ row.status }}
+                </span>
+              </td>
+            </ng-container>
+
+            <!-- Actions -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let row">
+                <div class="action-buttons">
+                  <button class="action-btn view-btn" (click)="go(row.treatyId)" title="View Details">
+                    👁️
+                  </button>
+                  <button class="action-btn edit-btn" [routerLink]="['/treaties', row.treatyId, 'edit']" title="Edit Treaty">
+                    ✏️
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="table-row"></tr>
+          </table>
+
+          <!-- Empty State -->
+          <div class="empty-state" *ngIf="!loading && dataSource.data.length === 0">
+            <div class="empty-icon">📭</div>
+            <h3>No Treaties Found</h3>
+            <p>No treaties match your current filters. Try adjusting your search criteria.</p>
+          </div>
+        </div>
+
+        <mat-paginator [pageSize]="10" [pageSizeOptions]="[5, 10, 25, 50]"></mat-paginator>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" *ngIf="loading">
+        <div class="loader-container">
+          <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
+          <p class="loading-text">Loading treaties...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

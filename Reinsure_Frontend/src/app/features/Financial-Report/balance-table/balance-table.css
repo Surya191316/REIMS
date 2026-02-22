@@ -1,0 +1,226 @@
+/* ========== BALANCE TABLE – Premium Dark Theme ========== */
+
+:host { display: block; }
+
+/* ---- Container ---- */
+.bt-container {
+  background: linear-gradient(180deg, rgba(15,23,42,0.95), rgba(11,18,32,0.98));
+  border: 1px solid rgba(148,163,184,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.04) inset;
+  animation: btFadeUp 0.45s ease-out;
+}
+@keyframes btFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Header ---- */
+.bt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid rgba(148,163,184,0.12);
+  background: linear-gradient(135deg, rgba(13,71,161,0.2), rgba(21,101,192,0.08));
+}
+.bt-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.bt-icon {
+  font-size: 1.6rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1565c0, #0d47a1);
+  box-shadow: 0 4px 16px rgba(13,71,161,0.35);
+}
+.bt-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+.bt-subtitle {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin: 2px 0 0;
+  font-weight: 400;
+}
+
+/* ---- Table body area ---- */
+.bt-body { padding: 0; }
+.bt-table-scroll { overflow-x: auto; }
+
+/* ---- Table ---- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+/* ---- Header row ---- */
+thead tr {
+  background: linear-gradient(90deg, rgba(30,58,138,0.25), rgba(59,130,246,0.12), rgba(30,58,138,0.25));
+}
+th {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid rgba(148,163,184,0.12);
+  white-space: nowrap;
+}
+.th-content {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- Body rows ---- */
+.bt-row {
+  animation: btRowSlide 0.4s ease-out backwards;
+  transition: background 0.2s ease;
+}
+@keyframes btRowSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.bt-row:hover {
+  background: rgba(59,130,246,0.08);
+}
+.bt-row {
+  border-bottom: 1px solid rgba(148,163,184,0.08);
+}
+.bt-row:last-child {
+  border-bottom: none;
+}
+.bt-row td {
+  padding: 16px 20px;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+  vertical-align: middle;
+}
+
+/* ---- Reinsurer ID badge ---- */
+.reinsurer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(59,130,246,0.12);
+  color: #93c5fd;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 0.3px;
+  border: 1px solid rgba(59,130,246,0.2);
+}
+
+/* ---- Money cells ---- */
+.bt-cell-money {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+}
+.bt-premiums {
+  color: #93c5fd;
+}
+.bt-recoveries {
+  color: #6ee7b7;
+}
+.bt-outstanding-positive {
+  color: #fca5a5;
+  font-weight: 700;
+}
+.bt-outstanding-zero {
+  color: #6ee7b7;
+}
+
+/* ---- Treaty chips ---- */
+.bt-cell-treaties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.treaty-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: rgba(99,102,241,0.12);
+  color: #a5b4fc;
+  border: 1px solid rgba(99,102,241,0.25);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.treaty-chip:hover {
+  background: rgba(99,102,241,0.22);
+  border-color: rgba(99,102,241,0.45);
+  transform: translateY(-1px);
+}
+.no-treaty {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* ---- Empty state ---- */
+.bt-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 20px;
+  color: #64748b;
+}
+.bt-empty-icon { font-size: 2.4rem; }
+.bt-empty p { margin: 0; font-size: 0.95rem; font-weight: 500; }
+
+/* ---- Loading state ---- */
+.bt-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 20px;
+  color: #94a3b8;
+}
+.bt-loading p { margin: 0; font-size: 0.92rem; font-weight: 500; }
+.bt-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(59,130,246,0.15);
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: btSpin 0.8s linear infinite;
+}
+@keyframes btSpin { to { transform: rotate(360deg); } }
+
+/* ---- Scrollbar ---- */
+.bt-table-scroll::-webkit-scrollbar { height: 8px; }
+.bt-table-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); border-radius: 8px; }
+.bt-table-scroll::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #3b82f6, #6366f1); border-radius: 8px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .bt-header { padding: 18px 20px 16px; flex-wrap: wrap; gap: 10px; }
+  .bt-icon { width: 40px; height: 40px; font-size: 1.3rem; }
+  .bt-title { font-size: 1.1rem; }
+  th { padding: 12px 14px; font-size: 0.72rem; }
+  .bt-row td { padding: 12px 14px; font-size: 0.85rem; }
+  .treaty-chip { font-size: 0.72rem; padding: 3px 10px; }
+}

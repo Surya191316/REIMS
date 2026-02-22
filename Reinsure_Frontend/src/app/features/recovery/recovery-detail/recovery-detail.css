@@ -1,0 +1,297 @@
+/* ========================================
+   Recovery Detail — Premium Dark Theme
+   ======================================== */
+
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(37, 99, 235, 0.12) 20%,
+    rgba(13, 19, 42, 0.85) 60%,
+    #0b1020 100%
+  );
+  padding-bottom: 40px;
+}
+
+/* ── Main Card ── */
+.detail-card {
+  margin: 32px auto !important;
+  max-width: 780px;
+  border-radius: 16px !important;
+  background: #1565c0 !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(100, 160, 255, 0.15) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 2rem 2.5rem !important;
+}
+
+.detail-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ── Title ── */
+::ng-deep .detail-card > .mat-mdc-card-title,
+.detail-card mat-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.55rem !important;
+  font-weight: 700 !important;
+  color: #e2eaff !important;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(100, 160, 255, 0.15);
+  letter-spacing: 0.3px;
+}
+
+.title-icon {
+  font-size: 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  color: #90caf9;
+}
+
+/* ── Info Grid ── */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 18px;
+  background: rgba(10, 30, 72, 0.45);
+  border-radius: 12px;
+  border: 1px solid rgba(100, 160, 255, 0.1);
+  transition: all 0.2s ease;
+}
+
+.info-item:hover {
+  background: rgba(10, 30, 72, 0.6);
+  border-color: rgba(100, 160, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.info-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.info-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e2eaff;
+}
+
+.id-value {
+  color: #90caf9;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.95rem;
+}
+
+.amount-value {
+  color: #66bb6a;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* ── Status badge dark overrides ── */
+::ng-deep app-status-badge .badge {
+  font-size: 0.8rem !important;
+  padding: 5px 14px !important;
+  border-radius: 20px !important;
+}
+::ng-deep app-status-badge .badge.pending {
+  background: rgba(255, 152, 0, 0.15) !important;
+  color: #ffb74d !important;
+  border-color: rgba(255, 152, 0, 0.3) !important;
+}
+::ng-deep app-status-badge .badge.completed {
+  background: rgba(76, 175, 80, 0.15) !important;
+  color: #66bb6a !important;
+  border-color: rgba(76, 175, 80, 0.3) !important;
+}
+::ng-deep app-status-badge .badge.disputed {
+  background: rgba(239, 83, 80, 0.15) !important;
+  color: #ef5350 !important;
+  border-color: rgba(239, 83, 80, 0.3) !important;
+}
+
+/* ── Settlement Timeline dark overrides ── */
+::ng-deep app-settlement-timeline mat-card {
+  margin: 20px 0 0 !important;
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+  background: rgba(10, 30, 72, 0.4) !important;
+  border: 1px solid rgba(100, 160, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+::ng-deep app-settlement-timeline mat-card:hover {
+  transform: none !important;
+}
+
+::ng-deep app-settlement-timeline mat-card-title {
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: #90caf9 !important;
+  border-bottom: 1px solid rgba(100, 160, 255, 0.1) !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+::ng-deep app-settlement-timeline .timeline-item {
+  background: rgba(10, 30, 72, 0.35) !important;
+  border: 1px solid rgba(100, 160, 255, 0.08);
+  border-radius: 10px !important;
+  padding: 12px 16px !important;
+  transition: all 0.2s ease;
+}
+
+::ng-deep app-settlement-timeline .timeline-item:hover {
+  background: rgba(21, 101, 192, 0.25) !important;
+  transform: translateX(4px) !important;
+}
+
+::ng-deep app-settlement-timeline .details .label {
+  color: #e2eaff !important;
+  font-weight: 600;
+}
+
+::ng-deep app-settlement-timeline .details .date {
+  color: #8aa4d0 !important;
+}
+
+::ng-deep app-settlement-timeline .timeline-item.completed mat-icon {
+  color: #66bb6a !important;
+}
+::ng-deep app-settlement-timeline .timeline-item.pending mat-icon {
+  color: #ffb74d !important;
+}
+::ng-deep app-settlement-timeline .timeline-item.disputed mat-icon {
+  color: #ef5350 !important;
+}
+
+/* ── Action Buttons ── */
+mat-card-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 14px;
+  margin-top: 1.2rem !important;
+  padding-top: 1.2rem !important;
+  border-top: 1px solid rgba(100, 160, 255, 0.1);
+}
+
+::ng-deep mat-card-actions .mat-mdc-raised-button,
+mat-card-actions button {
+  background: rgba(10, 30, 72, 0.55) !important;
+  color: #c8d5f0 !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  border-radius: 10px !important;
+  padding: 8px 22px;
+  border: 1px solid rgba(100, 160, 255, 0.15);
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+::ng-deep mat-card-actions .mat-mdc-raised-button:hover,
+mat-card-actions button:hover {
+  background: rgba(21, 101, 192, 0.4) !important;
+  color: #e2eaff !important;
+  transform: translateY(-2px);
+  border-color: rgba(100, 160, 255, 0.3);
+  box-shadow: 0 4px 16px rgba(21, 101, 192, 0.3);
+}
+
+mat-card-actions button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Loading State ── */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 2rem 0;
+  color: #8aa4d0;
+  font-size: 1rem;
+}
+
+.spin-icon {
+  font-size: 36px !important;
+  width: 36px !important;
+  height: 36px !important;
+  color: #42a5f5;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+/* ── Empty / Not Found State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  color: #5c7ab5;
+}
+
+.empty-state h3 {
+  color: #e2eaff;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.empty-state p {
+  color: #8aa4d0;
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .detail-card {
+    margin: 16px 12px !important;
+    padding: 1.2rem 1rem !important;
+  }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  mat-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  mat-card-actions button {
+    justify-content: center;
+  }
+}

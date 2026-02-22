@@ -1,0 +1,154 @@
+<div class="auth-container">
+  <!-- Left Side - Branding -->
+  <div class="brand-side">
+    <div class="brand-overlay"></div>
+    <div class="brand-content">
+      <!-- Animated Icons -->
+      <div class="floating-icon icon-1">📊</div>
+      <div class="floating-icon icon-2">🔒</div>
+      <div class="floating-icon icon-3">💼</div>
+      <div class="floating-icon icon-4">📈</div>
+      
+      <div class="logo">
+        <div class="logo-square">
+          <div class="logo-letter">R</div>
+          <div class="corner-decoration top-left"></div>
+          <div class="corner-decoration top-right"></div>
+          <div class="corner-decoration bottom-left"></div>
+          <div class="corner-decoration bottom-right"></div>
+          <div class="rotating-border"></div>
+        </div>
+      </div>
+      <h1 class="brand-title">REIMS</h1>
+      <p class="brand-tagline">Reinsurance Management System</p>
+      <p class="brand-description">Secure and efficient reinsurance data management</p>
+    </div>
+  </div>
+
+  <!-- Right Side - Form -->
+  <div class="form-side">
+    <div class="form-wrapper">
+      <!-- Header -->
+      <div class="form-header">
+        <h2>{{ isSignUp ? 'Create Account' : 'Welcome Back' }}</h2>
+        <p>{{ isSignUp ? 'Sign up to get started' : 'Sign in to your account' }}</p>
+      </div>
+
+      <!-- Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        
+        <!-- Username -->
+        <div class="form-group">
+          <label for="username">Username</label>
+          <div class="input-with-icon">
+            <span class="input-icon">👤</span>
+            <input 
+              id="username"
+              type="text" 
+              formControlName="username" 
+              placeholder="Enter your username"
+              [class.error]="isSubmitted && f['username'].errors"
+            />
+          </div>
+          <span class="error-msg" *ngIf="isSubmitted && f['username'].errors?.['required']">
+            Username is required
+          </span>
+          <span class="error-msg" *ngIf="isSubmitted && f['username'].errors?.['minlength']">
+            Minimum 3 characters required
+          </span>
+        </div>
+
+        <!-- Email (Register only) -->
+        <div class="form-group" *ngIf="isSignUp">
+          <label for="email">Email Address</label>
+          <div class="input-with-icon">
+            <span class="input-icon">✉️</span>
+            <input 
+              id="email"
+              type="email" 
+              formControlName="email" 
+              placeholder="Enter your email"
+              [class.error]="isSubmitted && f['email']?.errors"
+            />
+          </div>
+          <span class="error-msg" *ngIf="isSubmitted && f['email']?.errors?.['required']">
+            Email is required
+          </span>
+          <span class="error-msg" *ngIf="isSubmitted && f['email']?.errors?.['email']">
+            Enter a valid email address
+          </span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input 
+              id="password"
+              class="password-input"
+              [type]="showPassword ? 'text' : 'password'" 
+              formControlName="password" 
+              placeholder="Enter your password"
+              [class.error]="isSubmitted && f['password'].errors"
+            />
+            <button 
+              type="button" 
+              class="toggle-password"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              <span *ngIf="!showPassword">👁️</span>
+              <span *ngIf="showPassword">🙈</span>
+            </button>
+          </div>
+          <span class="error-msg" *ngIf="isSubmitted && f['password'].errors?.['required']">
+            Password is required
+          </span>
+          <span class="error-msg" *ngIf="isSubmitted && f['password'].errors?.['minlength']">
+            Minimum 6 characters required
+          </span>
+        </div>
+
+        <!-- Role (Register only) -->
+        <div class="form-group" *ngIf="isSignUp">
+          <label for="role">Department Access</label>
+          <div class="input-with-icon">
+            <span class="input-icon">👔</span>
+            <select 
+              id="role"
+              formControlName="role"
+              [class.error]="isSubmitted && f['role'].errors"
+            >
+              <option value="" disabled selected>Select your role</option>
+              <option value="ADMIN">Administrator</option>
+              <option value="FINANCE">Finance Specialist</option>
+            </select>
+          </div>
+          <span class="error-msg" *ngIf="isSubmitted && f['role'].errors?.['required']">
+            Role is required
+          </span>
+        </div>
+
+        <!-- Server Error -->
+        <div class="alert-error" *ngIf="serverError">
+          {{ serverError }}
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-primary" [disabled]="loading">
+          <span *ngIf="!loading">{{ isSignUp ? 'Create Account' : 'Sign In' }}</span>
+          <span *ngIf="loading" class="spinner"></span>
+        </button>
+      </form>
+
+      <!-- Toggle Mode -->
+      <div class="toggle-mode">
+        <p>
+          {{ isSignUp ? 'Already have an account?' : "Don't have an account?" }}
+          <a (click)="toggleMode()">{{ isSignUp ? 'Sign In' : 'Sign Up' }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

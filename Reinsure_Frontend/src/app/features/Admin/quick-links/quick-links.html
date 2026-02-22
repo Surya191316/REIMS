@@ -1,0 +1,29 @@
+<nav class="navbar">
+
+  <div class="sidebar-brand">
+    <a routerLink="/admin/dashboard" class="brand-link">ReInsure<span class="brand-accent">Admin</span></a>
+  </div>
+
+  <!-- Center nav links -->
+  <ul class="navbar-links">
+    <li><a routerLink="/treaties" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Treaties</a></li>
+    <li><a routerLink="/treaties/new" routerLinkActive="active">New Treaty</a></li>
+    <li><a routerLink="/renewals" routerLinkActive="active">Renewals</a></li>
+    <li><a routerLink="/policies/new" routerLinkActive="active">Policy</a></li>
+    <li><a routerLink="/cessions/new" routerLinkActive="active">Allocate</a></li>
+    <li><a routerLink="/reinsurers" routerLinkActive="active">Reinsurers</a></li>
+  </ul>
+
+  <!-- Right side: user info + logout -->
+  <div class="navbar-right">
+    <div class="user-info" *ngIf="user">
+      <div class="user-avatar">{{ user.userId.charAt(0).toUpperCase() || 'A' }}</div>
+      <div class="user-details">
+        <span class="user-name">{{ user.userId }}</span>
+        <span class="user-role">{{ user.persona }}</span>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="onLogout()">Logout</button>
+  </div>
+
+</nav>

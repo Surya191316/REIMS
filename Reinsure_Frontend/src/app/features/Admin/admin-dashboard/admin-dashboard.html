@@ -1,0 +1,135 @@
+
+<app-quick-links></app-quick-links>
+
+<div class="dashboard-wrapper">
+
+  <!-- Hero Welcome Banner -->
+  <div class="welcome-banner" *ngIf="vm$ | async as vm">
+    <div class="banner-bg-pattern"></div>
+    <div class="banner-content">
+      <div class="greeting">
+        <p class="welcome-label">Welcome back</p>
+        <h1>Admin Dashboard</h1>
+        <p class="date-time">{{ currentDate | date:'EEEE, MMMM d, yyyy' }} &bull; {{ currentTime }}</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat" routerLink="/treaties">
+        <div class="stat-icon active">
+          <span>📊</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ vm.active }}</div>
+          <div class="stat-label">Active Treaties</div>
+        </div>
+        <div class="stat-arrow">→</div>
+      </div>
+      <div class="hero-stat" routerLink="/recoveries">
+        <div class="stat-icon pending">
+          <span>⏳</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ vm.pending }}</div>
+          <div class="stat-label">Pending Recoveries</div>
+        </div>
+        <div class="stat-arrow">→</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-icon expired">
+          <span>⚠️</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ vm.expired.length }}</div>
+          <div class="stat-label">Expired Treaties</div>
+        </div>
+        <div class="stat-arrow">→</div>
+      </div>
+      <div class="hero-stat" routerLink="/reinsurers">
+        <div class="stat-icon reinsurers">
+          <span>🏢</span>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ reinsurerCount }}</div>
+          <div class="stat-label">Reinsurer Partners</div>
+        </div>
+        <div class="stat-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Charts & Analytics -->
+  <div class="section-header">
+    <div class="section-dot"></div>
+    <h2>Analytics &amp; Insights</h2>
+  </div>
+
+  <div class="charts-section" *ngIf="vm$ | async as vm">
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3 class="chart-title">Treaty Status Distribution</h3>
+        <span class="chart-badge">Live</span>
+      </div>
+      <div class="pie-chart-wrapper">
+        <div class="pie-chart" 
+             [style.--active-percent]="getPercentage(vm.active, vm.active + vm.pending + vm.expired.length) + '%'"
+             [style.--pending-percent]="getPercentage(vm.active + vm.pending, vm.active + vm.pending + vm.expired.length) + '%'">
+          <div class="pie-center">
+            <span class="pie-total">{{ vm.active + vm.pending + vm.expired.length }}</span>
+            <span class="pie-total-label">Total</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <div class="legend-item">
+          <span class="legend-color active"></span>
+          <span class="legend-text">Active</span>
+          <span class="legend-count">{{ vm.active }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color pending"></span>
+          <span class="legend-text">Pending</span>
+          <span class="legend-count">{{ vm.pending }}</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-color expired"></span>
+          <span class="legend-text">Expired</span>
+          <span class="legend-count">{{ vm.expired.length }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-header">
+        <h3 class="chart-title">Monthly Treaty Trend</h3>
+        <span class="chart-badge trend">6 Months</span>
+      </div>
+      <p class="chart-subtitle">Treaties created per month</p>
+      <div class="bar-chart">
+        <div class="bar-grid-lines">
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+          <div class="grid-line"></div>
+        </div>
+        <div class="bar-items">
+          <div class="bar-group" *ngFor="let val of monthlyData; let i = index">
+            <span class="bar-label">{{ val }}</span>
+            <div class="bar" [style.--height]="getBarHeight(i) + '%'"></div>
+            <span class="bar-month">{{ getMonthLabel(5 - i) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Expiry Alerts -->
+  <div class="section-header">
+    <div class="section-dot red"></div>
+    <h2>Expiry Alerts</h2>
+  </div>
+
+  <div class="cards" *ngIf="vm$ | async as vm">
+    <app-expiry-alert [expiredTreaties]="vm.expired"></app-expiry-alert>
+  </div>
+
+</div>

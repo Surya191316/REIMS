@@ -1,0 +1,191 @@
+/* ========================================
+   Recovery Form — Premium Dark Theme
+   (matches recoveries / cessions / compliance)
+   ======================================== */
+
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(37, 99, 235, 0.12) 20%,
+    rgba(13, 19, 42, 0.85) 60%,
+    #0b1020 100%
+  );
+  padding-bottom: 40px;
+}
+
+/* ── Main Card ── */
+mat-card {
+  margin: 32px auto;
+  max-width: 680px;
+  border-radius: 16px;
+  background: #1565c0;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(100, 160, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 2rem 2.5rem;
+}
+
+mat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* ── Title ── */
+mat-card-title {
+  padding-top: 8px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e2eaff;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.3px;
+}
+
+/* ── Form Fields ── */
+mat-form-field.full-width {
+  width: 100%;
+}
+
+::ng-deep .mat-mdc-form-field {
+  margin-bottom: 4px;
+}
+
+/* Outline border */
+::ng-deep .mat-mdc-text-field-wrapper {
+  background: rgba(10, 30, 72, 0.5) !important;
+  border-radius: 10px !important;
+}
+
+::ng-deep .mdc-notched-outline__leading,
+::ng-deep .mdc-notched-outline__notch,
+::ng-deep .mdc-notched-outline__trailing {
+  border-color: rgba(100, 160, 255, 0.25) !important;
+}
+
+/* Focused outline */
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__notch,
+::ng-deep .mat-mdc-form-field.mat-focused .mdc-notched-outline__trailing {
+  border-color: #42a5f5 !important;
+}
+
+/* Labels */
+::ng-deep .mat-mdc-floating-label,
+::ng-deep .mdc-floating-label {
+  color: #ffffff !important;
+}
+::ng-deep .mat-mdc-form-field.mat-focused .mat-mdc-floating-label {
+  color: #ffffff !important;
+}
+
+/* Input text */
+::ng-deep .mat-mdc-input-element,
+::ng-deep .mat-mdc-select-value-text {
+  color: #e2eaff !important;
+}
+
+/* Date input icon */
+::ng-deep .mat-datepicker-toggle button,
+::ng-deep .mat-mdc-icon-button {
+  color: #8aa4d0 !important;
+}
+
+/* Select dropdown panel */
+::ng-deep .mat-mdc-select-panel {
+  background: rgba(15, 40, 90, 0.95) !important;
+  border: 1px solid rgba(100, 160, 255, 0.15);
+  border-radius: 10px !important;
+}
+::ng-deep .mat-mdc-option {
+  color: #c8d5f0 !important;
+}
+::ng-deep .mat-mdc-option:hover,
+::ng-deep .mat-mdc-option.mdc-list-item--selected {
+  background: rgba(21, 101, 192, 0.35) !important;
+}
+
+/* ── Hover glow on fields ── */
+::ng-deep .mat-mdc-form-field:hover .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field:hover .mdc-notched-outline__notch,
+::ng-deep .mat-mdc-form-field:hover .mdc-notched-outline__trailing {
+  border-color: rgba(100, 160, 255, 0.4) !important;
+}
+
+/* ── Action Buttons ── */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(100, 160, 255, 0.1);
+}
+
+/* Save / Submit button */
+.form-actions button[type="submit"] {
+  background: linear-gradient(135deg, #1e88e5, #1565c0) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.4px;
+  border-radius: 10px;
+  padding: 10px 28px;
+  border: 1px solid rgba(100, 160, 255, 0.2);
+  box-shadow: 0 4px 14px rgba(21, 101, 192, 0.4);
+  transition: all 0.25s ease;
+}
+
+.form-actions button[type="submit"]:hover {
+  background: linear-gradient(135deg, #42a5f5, #1e88e5) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(21, 101, 192, 0.55);
+}
+
+/* Cancel button */
+.form-actions button:not([type="submit"]) {
+  background: rgba(10, 30, 72, 0.55) !important;
+  color: #c8d5f0 !important;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: 10px;
+  padding: 10px 28px;
+  border: 1px solid rgba(100, 160, 255, 0.15);
+  transition: all 0.25s ease;
+}
+
+.form-actions button:not([type="submit"]):hover {
+  background: rgba(21, 101, 192, 0.35) !important;
+  color: #e2eaff !important;
+  transform: translateY(-2px);
+  border-color: rgba(100, 160, 255, 0.3);
+}
+
+/* ── Validation error text ── */
+::ng-deep .mat-mdc-form-field-error {
+  color: #ef9a9a !important;
+  font-size: 0.78rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  mat-card {
+    margin: 16px 12px;
+    padding: 1.2rem 1rem;
+  }
+  mat-card-title {
+    font-size: 1.3rem;
+  }
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-actions button {
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,198 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(180deg,
+    rgba(37,99,235,0.22) 0%,
+    rgba(37,99,235,0.12) 20%,
+    rgba(13,19,42,0.85) 60%,
+    #0b1020 100%
+  );
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #e5e7eb; 
+}
+
+mat-card {
+  margin: 24px auto;
+  max-width: 1100px;
+  border-radius: 14px;
+  background: rgba(30, 58, 115, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+mat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Title */
+mat-card-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e2eaff;
+  text-align: center;
+  padding-top: 24px;
+  letter-spacing: -0.2px;
+}
+
+/* Generate button override */
+::ng-deep mat-card button[mat-raised-button] {
+  background: linear-gradient(135deg, #0d47a1, #1565c0) !important;
+  color: #fff !important;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0 22px;
+  height: 40px;
+  border: none;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+::ng-deep mat-card button[mat-raised-button]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(13, 71, 161, 0.45);
+}
+
+/* ─── Table ─── */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+::ng-deep table.mat-elevation-z2 {
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Header row — match navbar gradient */
+::ng-deep .mat-mdc-header-row {
+  background: linear-gradient(135deg, #0a3270, #0d47a1) !important;
+}
+
+th.mat-header-cell,
+::ng-deep .mat-mdc-header-cell {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 14px 16px !important;
+  text-align: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Data rows */
+::ng-deep .mat-mdc-row {
+  background: rgba(10, 30, 72, 0.55) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: background 0.2s;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background: rgba(13, 50, 112, 0.7) !important;
+}
+
+td.mat-cell,
+::ng-deep .mat-mdc-cell {
+  color: #c8d5f0 !important;
+  padding: 13px 16px !important;
+  font-size: 0.88rem;
+  vertical-align: middle;
+  text-align: center !important;
+  border-bottom: none !important;
+}
+
+/* Alternating rows subtle tint */
+::ng-deep .mat-mdc-row:nth-child(even) {
+  background: rgba(13, 40, 95, 0.6) !important;
+}
+
+/* ─── Action buttons inside table ─── */
+::ng-deep .mat-mdc-cell a[mat-button] {
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  border-radius: 7px !important;
+  padding: 3px 12px !important;
+  margin-right: 6px !important;
+  transition: all 0.2s !important;
+  text-transform: none;
+}
+
+/* View button */
+::ng-deep .mat-mdc-cell a[mat-button][color="primary"] {
+  color: #93b4ff !important;
+  background: rgba(13, 50, 112, 0.6) !important;
+  border: 1px solid rgba(99, 141, 255, 0.2) !important;
+}
+::ng-deep .mat-mdc-cell a[mat-button][color="primary"]:hover {
+  background: rgba(13, 60, 140, 0.8) !important;
+  border-color: rgba(99, 141, 255, 0.4) !important;
+}
+
+/* Edit button */
+::ng-deep .mat-mdc-cell a[mat-button][color="accent"] {
+  color: #a5d6a7 !important;
+  background: rgba(15, 55, 35, 0.6) !important;
+  border: 1px solid rgba(129, 199, 132, 0.2) !important;
+}
+::ng-deep .mat-mdc-cell a[mat-button][color="accent"]:hover {
+  background: rgba(20, 70, 45, 0.8) !important;
+  border-color: rgba(129, 199, 132, 0.4) !important;
+}
+
+/* Dispute button */
+::ng-deep .mat-mdc-cell button[mat-stroked-button][color="warn"] {
+  color: #ef9a9a !important;
+  border-color: rgba(244, 67, 54, 0.25) !important;
+  background: rgba(80, 15, 15, 0.55) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  border-radius: 7px !important;
+  padding: 3px 12px !important;
+}
+::ng-deep .mat-mdc-cell button[mat-stroked-button][color="warn"]:hover {
+  background: rgba(100, 20, 20, 0.75) !important;
+  border-color: rgba(244, 67, 54, 0.4) !important;
+}
+
+/* Status badge dark overrides */
+::ng-deep app-status-badge .badge.pending {
+  background: rgba(255, 183, 77, 0.12) !important;
+  color: #ffcc80 !important;
+  border-color: rgba(255, 183, 77, 0.3) !important;
+}
+
+::ng-deep app-status-badge .badge.completed {
+  background: rgba(129, 199, 132, 0.12) !important;
+  color: #a5d6a7 !important;
+  border-color: rgba(129, 199, 132, 0.3) !important;
+}
+
+::ng-deep app-status-badge .badge.disputed {
+  background: rgba(244, 67, 54, 0.12) !important;
+  color: #ef9a9a !important;
+  border-color: rgba(244, 67, 54, 0.3) !important;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  mat-card {
+    margin: 16px 12px;
+    border-radius: 10px;
+  }
+
+  mat-card-title {
+    font-size: 1.3rem;
+  }
+}

@@ -1,0 +1,136 @@
+<div class="page-bg">
+  <app-quick-links></app-quick-links>
+
+  <div class="detail-wrapper">
+
+    <!-- Loading -->
+    <mat-card class="detail-card" *ngIf="loading">
+      <mat-card-content class="state-msg">
+        <span class="state-icon pulse">⏳</span>
+        <p>Loading treaty details...</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Detail View -->
+    <div *ngIf="!loading && treaty" class="detail-content">
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-avatar">📜</div>
+        <div class="profile-info">
+          <h1>{{ treaty.reinsurerName }}</h1>
+          <div class="header-badges">
+            <span class="id-badge">{{ treaty.treatyId }}</span>
+            <span class="status-badge" [ngClass]="{
+              'active': treaty.status === 'ACTIVE',
+              'expired': treaty.status === 'EXPIRED',
+              'archived': treaty.status === 'ARCHIVED'
+            }">{{ treaty.status }}</span>
+            <span class="type-badge">{{ treaty.treatyType }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Card -->
+      <mat-card class="detail-card">
+        <mat-card-content>
+
+          <!-- Core Info -->
+          <div class="section-label">Treaty Information</div>
+          <div class="info-grid">
+            <div class="info-tile">
+              <span class="info-icon">🆔</span>
+              <div class="info-body">
+                <span class="info-label">Treaty ID</span>
+                <span class="info-value">{{ treaty.treatyId }}</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon">🏢</span>
+              <div class="info-body">
+                <span class="info-label">Reinsurer</span>
+                <span class="info-value">{{ treaty.reinsurerName }}</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon">📋</span>
+              <div class="info-body">
+                <span class="info-label">Treaty Type</span>
+                <span class="info-value">{{ treaty.treatyType }}</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon">💰</span>
+              <div class="info-body">
+                <span class="info-label">Coverage Limit</span>
+                <span class="info-value">${{ treaty.coverageLimit | number:'1.2-2' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Period Info -->
+          <div class="section-label">Coverage Period</div>
+          <div class="info-grid">
+            <div class="info-tile">
+              <span class="info-icon">📅</span>
+              <div class="info-body">
+                <span class="info-label">Start Date</span>
+                <span class="info-value">{{ treaty.startDate | date:'mediumDate' }}</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon">🏁</span>
+              <div class="info-body">
+                <span class="info-label">End Date</span>
+                <span class="info-value">{{ treaty.endDate | date:'mediumDate' }}</span>
+              </div>
+            </div>
+            <div class="info-tile" *ngIf="treaty.renewalDate">
+              <span class="info-icon">🔄</span>
+              <div class="info-body">
+                <span class="info-label">Renewal Date</span>
+                <span class="info-value">{{ treaty.renewalDate | date:'mediumDate' }}</span>
+              </div>
+            </div>
+            <div class="info-tile">
+              <span class="info-icon">📊</span>
+              <div class="info-body">
+                <span class="info-label">Status</span>
+                <span class="info-value status-text" [ngClass]="{
+                  'active': treaty.status === 'ACTIVE',
+                  'expired': treaty.status === 'EXPIRED',
+                  'archived': treaty.status === 'ARCHIVED'
+                }">{{ treaty.status }}</span>
+              </div>
+            </div>
+          </div>
+
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Actions -->
+      <div class="actions-row">
+        <a mat-raised-button color="primary" class="action-btn" routerLink="/treaties">
+          ← Back to List
+        </a>
+        <a mat-raised-button color="accent" class="action-btn edit-btn"
+          [routerLink]="['/treaties', treaty.treatyId, 'edit']">
+          ✎ Edit Treaty
+        </a>
+      </div>
+    </div>
+
+    <!-- Not Found -->
+    <mat-card class="detail-card not-found-card" *ngIf="!loading && !treaty">
+      <mat-card-content class="state-msg">
+        <span class="state-icon">🔍</span>
+        <h2>Treaty Not Found</h2>
+        <p>The requested treaty could not be found.</p>
+        <a mat-raised-button color="primary" class="action-btn" routerLink="/treaties">
+          ← Back to List
+        </a>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</div>

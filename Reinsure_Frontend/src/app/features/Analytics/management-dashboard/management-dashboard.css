@@ -1,0 +1,188 @@
+/* ========================================
+   Management Dashboard — Premium Dark Theme
+   (matches recoveries / cessions styling)
+   ======================================== */
+
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(37, 99, 235, 0.12) 20%,
+    rgba(13, 19, 42, 0.85) 60%,
+    #0b1020 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+/* ── Main Card ── */
+mat-card {
+  margin: 20px auto;
+  max-width: 1100px;
+  border-radius: 14px;
+  background: #1565c0;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(100, 160, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 1.5rem;
+}
+
+mat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ── Title & subtitle ── */
+mat-card-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #e2eaff;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+mat-card-subtitle {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #8aa4d0;
+  margin-bottom: 20px;
+}
+
+/* ── Treaty selector row ── */
+.row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+mat-form-field {
+  width: 300px;
+}
+
+/* Dark form-field overrides */
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__notch,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: rgba(100, 160, 255, 0.25) !important;
+}
+
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined:hover .mdc-notched-outline__leading,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined:hover .mdc-notched-outline__notch,
+::ng-deep .mat-mdc-form-field .mdc-text-field--outlined:hover .mdc-notched-outline__trailing {
+  border-color: rgba(100, 160, 255, 0.45) !important;
+}
+
+::ng-deep .mat-mdc-form-field .mat-mdc-floating-label {
+  color: #8aa4d0 !important;
+}
+
+::ng-deep .mat-mdc-select-value-text {
+  color: #e2eaff !important;
+}
+
+::ng-deep .mat-mdc-select-arrow {
+  color: #8aa4d0 !important;
+}
+
+/* Spinner row */
+.row mat-spinner {
+  margin: 1rem auto;
+}
+
+::ng-deep .mat-mdc-progress-spinner circle {
+  stroke: #4fc3f7 !important;
+}
+
+/* ── Error card ── */
+.error-card {
+  background: rgba(198, 40, 40, 0.15) !important;
+  border-left: 4px solid #ef5350;
+  border: 1px solid rgba(239, 83, 80, 0.3);
+  margin: 1rem 0;
+}
+
+.error-card mat-card-content {
+  color: #ef9a9a;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ── Exposure grid ── */
+.grid {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.metric, .meta {
+  border-radius: 12px;
+  background: rgba(10, 30, 72, 0.55);
+  border: 1px solid rgba(100, 160, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  padding: 1.2rem;
+  flex: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.metric:hover, .meta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(10, 50, 112, 0.45);
+  border-color: rgba(100, 160, 255, 0.28);
+}
+
+.metric mat-card-subtitle,
+.meta mat-card-subtitle {
+  font-weight: 700;
+  color: #4fc3f7;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+  letter-spacing: 0.3px;
+}
+
+/* ── Metric values ── */
+.metric div, .meta div {
+  margin: 8px 0;
+  font-size: 0.92rem;
+  color: #b0c4e8;
+}
+
+.metric strong, .meta strong {
+  color: #e2eaff;
+  font-weight: 700;
+}
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  font-style: italic;
+  color: #6b89bf;
+  margin-top: 20px;
+  font-size: 1rem;
+  animation: fadeIn 0.6s ease;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .grid {
+    flex-direction: column;
+  }
+  .page-bg {
+    padding: 1rem;
+  }
+  mat-form-field {
+    width: 100%;
+  }
+}

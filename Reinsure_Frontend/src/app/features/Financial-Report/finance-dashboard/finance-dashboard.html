@@ -1,0 +1,27 @@
+<!-- ========== NAVBAR (Admin-style blueprint) ========== -->
+<nav class="navbar">
+  <div class="sidebar-brand">
+    <a routerLink="/dashboard" class="brand-link">ReInsure<span class="brand-accent">Finance</span></a>
+  </div>
+
+  <ul class="navbar-links">
+    <li><a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+    <li><a routerLink="/report" routerLinkActive="active">Reports</a></li>
+    <li><a routerLink="/recoveries" routerLinkActive="active">Recoveries</a></li>
+    <li><a routerLink="/cessions" routerLinkActive="active">Cessions</a></li>
+    <li><a routerLink="/analytics-dash" routerLinkActive="active">Analytics</a></li>
+    <li><a routerLink="/manage-dash" routerLinkActive="active">Manage</a></li>
+    <li><a routerLink="/compliance-report" routerLinkActive="active">Compliance</a></li>
+  </ul>
+
+  <div class="navbar-right">
+    <div class="user-info" *ngIf="user">
+      <div class="user-avatar">{{ user.userId.charAt(0).toUpperCase() || 'F' }}</div>
+      <div class="user-details">
+        <span class="user-name">{{ user.userId }}</span>
+        <span class="user-role">{{ user.persona }}</span>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="onLogout()">Logout</button>
+  </div>
+</nav>

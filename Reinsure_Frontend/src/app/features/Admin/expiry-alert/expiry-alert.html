@@ -1,0 +1,71 @@
+<!-- New Expiry Alert Card Design -->
+<div class="expiry-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="expiry-card loading">
+    <div class="skeleton-header"></div>
+    <div class="skeleton-row"></div>
+    <div class="skeleton-row"></div>
+    <div class="skeleton-row"></div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && expiredTreaties.length === 0" class="expiry-card empty">
+    <div class="empty-content">
+      <div class="empty-icon">✅</div>
+      <h2 class="empty-title">All Clear!</h2>
+      <p class="empty-text">No expired treaties at the moment.</p>
+      <button class="empty-btn" routerLink="/treaties">View All Treaties</button>
+    </div>
+  </div>
+
+  <!-- Expired Treaties List -->
+  <div *ngIf="!isLoading && expiredTreaties.length > 0" class="expiry-card">
+    <div class="card-header">
+      <h2 class="card-title">
+        <span class="title-icon">⚠️</span>
+        Expired Treaties Alert
+        <span class="count-badge">{{ expiredTreaties.length }}</span>
+      </h2>
+    </div>
+
+    <div class="card-body">
+      <div *ngFor="let treaty of expiredTreaties" class="treaty-row" [ngClass]="getUrgencyClass(treaty.endDate)">
+        <div class="treaty-main">
+          <div class="treaty-top">
+            <div class="treaty-name-section">
+              <span class="treaty-id">{{ treaty.id }}</span>
+              <span class="treaty-name">{{ treaty.name }}</span>
+            </div>
+            <span class="urgency-pill" [ngClass]="getUrgencyClass(treaty.endDate)">
+              {{ getUrgencyLabel(treaty.endDate) }}
+            </span>
+          </div>
+          
+          <div class="treaty-info-row">
+            <div class="info-item">
+              <span class="info-icon">📅</span>
+              <span class="info-label">End Date:</span>
+              <span class="info-value">{{ treaty.endDate | date:'MMM dd, yyyy' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">⏰</span>
+              <span class="info-label">Expired:</span>
+              <span class="info-value">{{ getDaysExpired(treaty.endDate) }} days ago</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="treaty-actions">
+          <button class="action-btn renew-btn" (click)="onRenew(treaty.id)">
+            <span class="btn-icon">🔄</span>
+            Renew
+          </button>
+          <button class="action-btn view-btn" (click)="onViewDetails(treaty.id)">
+            <span class="btn-icon">👁️</span>
+            View
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+/* ─── Page Background ─── */
+
+.page-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(180deg,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(37, 99, 235, 0.12) 20%,
+    rgba(13, 19, 42, 0.85) 60%,
+    #0b1020 100%
+  );
+}
+
+/* ─── Card ─── */
+
+mat-card {
+  margin: 24px auto;
+  padding: 24px;
+  max-width: 1100px;
+  border-radius: 14px;
+  background: rgba(30, 58, 115, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+mat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Title */
+mat-card-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e2eaff;
+  text-align: center;
+  padding-top: 8px;
+  margin-bottom: 20px;
+  letter-spacing: -0.2px;
+}
+
+/* ─── Table ─── */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+::ng-deep table.mat-elevation-z2 {
+  box-shadow: none !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* Header row — match navbar gradient */
+::ng-deep .mat-mdc-header-row {
+  background: linear-gradient(135deg, #0a3270, #0d47a1) !important;
+}
+
+th.mat-header-cell,
+::ng-deep .mat-mdc-header-cell {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.95) !important;
+  font-weight: 700 !important;
+  font-size: 0.78rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 14px 16px !important;
+  text-align: center !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Data rows */
+::ng-deep .mat-mdc-row {
+  background: rgba(10, 30, 72, 0.55) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  transition: background 0.2s;
+}
+
+::ng-deep .mat-mdc-row:hover {
+  background: rgba(13, 50, 112, 0.7) !important;
+}
+
+td.mat-cell,
+::ng-deep .mat-mdc-cell {
+  color: #c8d5f0 !important;
+  padding: 13px 16px !important;
+  font-size: 0.88rem;
+  vertical-align: middle;
+  text-align: center !important;
+  border-bottom: none !important;
+}
+
+/* Alternating rows subtle tint */
+::ng-deep .mat-mdc-row:nth-child(even) {
+  background: rgba(13, 40, 95, 0.6) !important;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  mat-card {
+    margin: 16px 12px;
+    border-radius: 10px;
+  }
+
+  mat-card-title {
+    font-size: 1.3rem;
+  }
+}

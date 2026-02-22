@@ -1,0 +1,257 @@
+<div class="page-bg">
+  <app-quick-links></app-quick-links>
+  
+  <div class="container">
+    <!-- Header Section -->
+    <div class="header-section">
+      <div class="header-content">
+        <h1 class="page-title">
+          <span class="title-icon">{{ isEdit ? '✏️' : '➕' }}</span>
+          {{ isEdit ? 'Edit Treaty' : 'Create New Treaty' }}
+        </h1>
+        <p class="page-subtitle">{{ isEdit ? 'Update treaty information' : 'Fill in the details to create a new treaty' }}</p>
+      </div>
+      <button class="back-btn" [routerLink]="['/treaties']">
+        <span class="btn-icon">←</span>
+        Back to List
+      </button>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card">
+      <form [formGroup]="form" (ngSubmit)="save()">
+        
+        <!-- Section 1: Basic Information -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="section-icon">📋</span>
+            Basic Information
+          </h2>
+          
+          <div class="form-grid">
+            <div class="form-group full-width" *ngIf="isEdit">
+              <label class="form-label">
+                Treaty ID
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                class="form-input" 
+                formControlName="treatyId"
+                placeholder="Enter treaty ID"
+                [class.error-input]="form.get('treatyId')?.touched && form.get('treatyId')?.invalid"
+              />
+              <div class="error-message" *ngIf="form.get('treatyId')?.touched && form.get('treatyId')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('treatyId')?.errors?.['required']">
+                  Treaty ID is required
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Treaty Type
+                <span class="required">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select 
+                  class="form-select" 
+                  formControlName="treatyType"
+                  [class.error-input]="form.get('treatyType')?.touched && form.get('treatyType')?.invalid"
+                >
+                  <option value="">Select treaty type</option>
+                  <option value="PROPORTIONAL">Proportional</option>
+                  <option value="NON-PROPORTIONAL">Non-Proportional</option>
+                </select>
+              </div>
+              <div class="error-message" *ngIf="form.get('treatyType')?.touched && form.get('treatyType')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('treatyType')?.errors?.['required']">
+                  Treaty type is required
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Status
+                <span class="required">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select 
+                  class="form-select" 
+                  formControlName="status"
+                  [class.error-input]="form.get('status')?.touched && form.get('status')?.invalid"
+                >
+                  <option value="">Select status</option>
+                  <option value="ACTIVE">Active</option>
+                  <option value="EXPIRED">Expired</option>
+                  <option value="ARCHIVED">Archived</option>
+                </select>
+              </div>
+              <div class="error-message" *ngIf="form.get('status')?.touched && form.get('status')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('status')?.errors?.['required']">
+                  Status is required
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Reinsurer Details -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="section-icon">🏢</span>
+            Reinsurer Details
+          </h2>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">
+                Reinsurer
+                <span class="required">*</span>
+              </label>
+              <div class="select-wrapper">
+                <select 
+                  class="form-select" 
+                  formControlName="reinsurerId" 
+                  (change)="onReinsurerChange()"
+                  [class.error-input]="form.get('reinsurerId')?.touched && form.get('reinsurerId')?.invalid"
+                >
+                  <option value="">Select reinsurer</option>
+                  <option *ngFor="let r of reinsurers" [value]="r.reinsurerId">
+                    {{ r.reinsurerId }}
+                  </option>
+                </select>
+              </div>
+              <div class="error-message" *ngIf="form.get('reinsurerId')?.touched && form.get('reinsurerId')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('reinsurerId')?.errors?.['required']">
+                  Reinsurer is required
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                Reinsurer Name
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="text" 
+                class="form-input" 
+                formControlName="reinsurerName"
+                placeholder="Enter reinsurer name"
+                [class.error-input]="form.get('reinsurerName')?.touched && form.get('reinsurerName')?.invalid"
+              />
+              <div class="error-message" *ngIf="form.get('reinsurerName')?.touched && form.get('reinsurerName')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('reinsurerName')?.errors?.['required']">
+                  Reinsurer name is required
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Coverage & Financial -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="section-icon">💰</span>
+            Coverage & Financial Information
+          </h2>
+          
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label">
+                Coverage Limit
+                <span class="required">*</span>
+              </label>
+              <div class="input-with-icon">
+                <span class="input-prefix">$</span>
+                <input 
+                  type="number" 
+                  class="form-input with-prefix" 
+                  formControlName="coverageLimit"
+                  placeholder="Enter coverage limit"
+                  [class.error-input]="form.get('coverageLimit')?.touched && form.get('coverageLimit')?.invalid"
+                />
+              </div>
+              <div class="error-message" *ngIf="form.get('coverageLimit')?.touched && form.get('coverageLimit')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('coverageLimit')?.errors?.['required']">
+                  Coverage limit is required
+                </small>
+                <small *ngIf="form.get('coverageLimit')?.errors?.['min']">
+                  Coverage limit must be greater than 0
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Date Information -->
+        <div class="form-section">
+          <h2 class="section-title">
+            <span class="section-icon">📅</span>
+            Coverage Period
+          </h2>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">
+                Start Date
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="date" 
+                class="form-input" 
+                formControlName="startDate"
+                [class.error-input]="form.get('startDate')?.touched && form.get('startDate')?.invalid"
+              />
+              <div class="error-message" *ngIf="form.get('startDate')?.touched && form.get('startDate')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('startDate')?.errors?.['required']">
+                  Start date is required
+                </small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">
+                End Date
+                <span class="required">*</span>
+              </label>
+              <input 
+                type="date" 
+                class="form-input" 
+                formControlName="endDate"
+                [class.error-input]="form.get('endDate')?.touched && form.get('endDate')?.invalid"
+              />
+              <div class="error-message" *ngIf="form.get('endDate')?.touched && form.get('endDate')?.invalid">
+                <span class="error-icon">⚠️</span>
+                <small *ngIf="form.get('endDate')?.errors?.['required']">
+                  End date is required
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <button type="button" class="cancel-btn" [routerLink]="['/treaties']">
+            <span class="btn-icon">✖️</span>
+            Cancel
+          </button>
+          <button type="submit" class="submit-btn" [disabled]="form.invalid">
+            <span class="btn-icon">{{ isEdit ? '💾' : '✅' }}</span>
+            {{ isEdit ? 'Update Treaty' : 'Create Treaty' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="page-bg">
+  <app-quick-links></app-quick-links>
+
+  <div class="list-wrapper">
+    <!-- Header -->
+    <div class="page-header">
+      <div class="header-text">
+        <h1>🏢 Reinsurers</h1>
+        <p>Manage and view all registered reinsurer partners</p>
+      </div>
+      <div class="header-stats">
+        <div class="stat-chip">
+          <span class="stat-number">{{ dataSource.data.length }}</span>
+          <span class="stat-label">Total Partners</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search Reinsurers</mat-label>
+        <input matInput (keyup)="applyFilter($event)" placeholder="Search by ID, name, or contact...">
+      </mat-form-field>
+    </div>
+
+    <!-- Table Card -->
+    <mat-card class="table-card">
+      <mat-card-content>
+        <div class="table-container">
+          <table mat-table [dataSource]="dataSource">
+
+            <ng-container matColumnDef="reinsurerId">
+              <th mat-header-cell *matHeaderCellDef>Reinsurer ID</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="id-badge">{{ row.reinsurerId }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="name-text">{{ row.name }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="contactInfo">
+              <th mat-header-cell *matHeaderCellDef>Contact Info</th>
+              <td mat-cell *matCellDef="let row">
+                <span class="contact-text">{{ row.contactInfo }}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Actions</th>
+              <td mat-cell *matCellDef="let row">
+                <button mat-raised-button color="primary" class="view-btn" (click)="go(row.reinsurerId)">
+                  View Details
+                </button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="data-row"></tr>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" *ngIf="dataSource.filteredData.length === 0">
+          <span class="empty-icon">📭</span>
+          <p>No reinsurers found</p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

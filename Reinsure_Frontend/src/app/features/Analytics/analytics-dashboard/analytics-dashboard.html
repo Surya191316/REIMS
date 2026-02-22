@@ -1,0 +1,54 @@
+<app-finance-dashboard></app-finance-dashboard>
+
+<div class="analytics-page">
+  <div class="analytics-wrapper">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Analytics Dashboard</h1>
+        <p class="page-subtitle">Key performance indicators and treaty performance overview</p>
+      </div>
+      <span class="timestamp" *ngIf="kpi">Updated: {{ kpi.generatedAt | date:'MMM d, yyyy h:mm a' }}</span>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" *ngIf="kpi as k">
+      <div class="kpi-card">
+        <div class="kpi-value active">{{ k.data.activeTreaties }}</div>
+        <div class="kpi-label">Active Treaties</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value expired">{{ k.data.expiredTreaties }}</div>
+        <div class="kpi-label">Expired Treaties</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value ceded">{{ k.data.totalCededPremiums | number:'1.2-2' }}</div>
+        <div class="kpi-label">Total Ceded Premiums</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value recoveries">{{ k.data.totalRecoveries | number:'1.2-2' }}</div>
+        <div class="kpi-label">Total Recoveries</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value outstanding">{{ k.data.outstandingRecoveries | number:'1.2-2' }}</div>
+        <div class="kpi-label">Outstanding Recoveries</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value ratio">{{ k.data.averageLossRatio | percent:'1.2-2' }}</div>
+        <div class="kpi-label">Avg Loss Ratio</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value percentage">{{ k.data.averageCededPercentage | percent:'1.2-2' }}</div>
+        <div class="kpi-label">Avg Ceded %</div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading analytics data…</p>
+    </div>
+
+  </div>
+</div>

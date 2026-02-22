@@ -1,0 +1,92 @@
+<app-finance-dashboard></app-finance-dashboard>
+
+<div class="report-page">
+  <div class="report-wrapper">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Financial Reports</h1>
+        <p class="page-subtitle">Generate and manage financial reports by Treaty or Reinsurer</p>
+      </div>
+      <span class="report-count" *ngIf="reports.length">{{ reports.length }} report{{ reports.length > 1 ? 's' : '' }}</span>
+    </div>
+
+    <!-- Search Panel -->
+    <div class="search-panel">
+      <h3 class="panel-title">Generate Report</h3>
+      <p class="panel-desc">Enter a Treaty ID or Reinsurer ID to generate a financial report</p>
+
+      <p class="error-msg" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="search-fields">
+        <mat-form-field appearance="outline" class="dark-field">
+          <mat-label>Treaty ID</mat-label>
+          <input matInput [(ngModel)]="treatyId" placeholder="e.g., T001"
+                 [disabled]="!!reinsurerId"
+                 (focus)="reinsurerId = undefined">
+        </mat-form-field>
+
+        <span class="or-pill">OR</span>
+
+        <mat-form-field appearance="outline" class="dark-field">
+          <mat-label>Reinsurer ID</mat-label>
+          <input matInput [(ngModel)]="reinsurerId" placeholder="e.g., R001"
+                 [disabled]="!!treatyId"
+                 (focus)="treatyId = undefined">
+        </mat-form-field>
+
+        <button class="generate-btn" (click)="generate()" [disabled]="generating">
+          <span *ngIf="!generating">Generate</span>
+          <span *ngIf="generating" class="btn-spinner"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Reports Table -->
+    <div class="table-container" *ngIf="reports.length">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Report ID</th>
+              <th>Treaty / Reinsurer ID</th>
+              <th>Generated Date</th>
+              <th>Ceded Premiums</th>
+              <th>Recoveries</th>
+              <th>Outstanding</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reports; let i = index" class="report-row" [style.animation-delay]="(i * 0.06) + 's'">
+              <td>
+                <span class="id-badge">{{ r.reportId }}</span>
+              </td>
+              <td>
+                <span class="search-badge">{{ r.treatyId || r.reinsurerId || '—' }}</span>
+              </td>
+              <td class="cell-date">{{ r.generatedDate | date:'MMM d, yyyy h:mm a' }}</td>
+              <td class="cell-money cell-premiums">{{ r.metrics.cededPremiums | number:'1.2-2' }}</td>
+              <td class="cell-money cell-recoveries">{{ r.metrics.recoveries | number:'1.2-2' }}</td>
+              <td class="cell-money" [ngClass]="r.metrics.outstandingBalance > 0 ? 'cell-outstanding-pos' : 'cell-outstanding-zero'">
+                {{ r.metrics.outstandingBalance | number:'1.2-2' }}
+              </td>
+              <td class="cell-action">
+                <app-export-button [report]="r"></app-export-button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!reports.length">
+      <div class="empty-icon">📄</div>
+      <p class="empty-title">No reports generated yet</p>
+      <p class="empty-desc">Use the search panel above to generate your first financial report</p>
+    </div>
+
+  </div>
+</div>
